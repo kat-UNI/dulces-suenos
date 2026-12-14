@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7D9E3"/><stop offset="0.5" stop-color="#FFF8F2"/><stop offset="1" stop-color="#D7ECF7"/></linearGradient></defs>
+<rect width="1280" height="800" fill="url(#bg)"/>
+<rect x="0" y="0" width="1280" height="64" fill="#FFF8F2" opacity="0.9"/>
+<text x="48" y="40" font-family="Arial" font-weight="bold" font-size="22" fill="#2F3A5A">Dulces Sueños</text>
+<text x="950" y="40" font-family="Arial" font-size="15" fill="#4A5675">Catálogo  Regalos  Ayuda</text>
+<text x="64" y="170" font-family="Arial" font-weight="bold" font-size="48" fill="#2F3A5A">Todo para los dulces sueños</text>
+<text x="64" y="215" font-family="Arial" font-size="20" fill="#4A5675">de tu bebé</text>
+<rect x="64" y="255" width="170" height="48" rx="24" fill="#E8AFC2"/><text x="100" y="285" font-family="Arial" font-size="16" fill="#2F3A5A">Ver catálogo</text>
+<rect x="760" y="110" width="450" height="520" rx="32" fill="#FFFFFF" opacity="0.75"/>
+<rect x="790" y="140" width="390" height="460" rx="24" fill="#E6D9F2"/>
+<text x="835" y="385" font-family="Arial" font-size="18" fill="#2F3A5A">Bebé durmiendo</text>
+<g transform="translate(60 400)">
+<rect width="250" height="300" rx="18" fill="#FFFFFF" opacity="0.9"/><rect x="15" y="15" width="220" height="180" rx="14" fill="#F5EDE6"/><text x="15" y="230" font-family="Arial" font-size="16" fill="#2F3A5A">Body algodón</text>
+<rect x="290" width="250" height="300" rx="18" fill="#FFFFFF" opacity="0.9"/><rect x="305" y="15" width="220" height="180" rx="14" fill="#E6D9F2"/><text x="305" y="230" font-family="Arial" font-size="16" fill="#2F3A5A">Manta conejito</text>
+</g>
+</svg>

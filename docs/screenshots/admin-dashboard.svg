@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect width="1280" height="800" fill="#FFF8F2"/>
+<rect x="0" y="0" width="260" height="800" fill="#2F3A5A"/>
+<text x="30" y="50" font-family="Arial" font-weight="bold" font-size="20" fill="#FFFFFF">Admin</text>
+<g font-family="Arial" font-size="16" fill="#F7D9E3"><text x="30" y="120">Dashboard</text><text x="30" y="170">Productos</text><text x="30" y="220">Pedidos</text><text x="30" y="270">Inventario</text><text x="30" y="320">Clientes</text><text x="30" y="370">Campañas</text></g>
+<text x="300" y="50" font-family="Arial" font-weight="bold" font-size="28" fill="#2F3A5A">Dashboard</text>
+<g><rect x="300" y="90" width="220" height="100" rx="16" fill="#FFFFFF"/><text x="320" y="125" font-family="Arial" font-size="14" fill="#4A5675">Ventas totales</text><text x="320" y="165" font-family="Arial" font-weight="bold" font-size="28" fill="#2F3A5A">S/ 2,340</text>
+<rect x="540" y="90" width="220" height="100" rx="16" fill="#FFFFFF"/><text x="560" y="125" font-family="Arial" font-size="14" fill="#4A5675">Pedidos</text><text x="560" y="165" font-family="Arial" font-weight="bold" font-size="28" fill="#2F3A5A">18</text>
+<rect x="780" y="90" width="220" height="100" rx="16" fill="#FFFFFF"/><text x="800" y="125" font-family="Arial" font-size="14" fill="#4A5675">Productos</text><text x="800" y="165" font-family="Arial" font-weight="bold" font-size="28" fill="#2F3A5A">24</text>
+<rect x="1020" y="90" width="220" height="100" rx="16" fill="#FFFFFF"/><text x="1040" y="125" font-family="Arial" font-size="14" fill="#4A5675">Clientes</text><text x="1040" y="165" font-family="Arial" font-weight="bold" font-size="28" fill="#2F3A5A">32</text></g>
+<rect x="300" y="220" width="590" height="300" rx="18" fill="#FFFFFF"/>
+<text x="325" y="255" font-family="Arial" font-weight="bold" font-size="18" fill="#2F3A5A">Ventas por mes</text>
+<g fill="#E8AFC2"><rect x="350" y="440" width="55" height="50" rx="8"/><rect x="440" y="390" width="55" height="100" rx="8"/><rect x="530" y="360" width="55" height="130" rx="8"/><rect x="620" y="410" width="55" height="80" rx="8"/><rect x="710" y="330" width="55" height="160" rx="8"/></g>
+<rect x="910" y="220" width="330" height="300" rx="18" fill="#FFFFFF"/>
+<text x="935" y="255" font-family="Arial" font-weight="bold" font-size="18" fill="#2F3A5A">Alertas de stock</text>
+<text x="935" y="305" font-family="Arial" font-size="14" fill="#B45309">Body RN Blanco: 2 / mín 3</text><text x="935" y="340" font-family="Arial" font-size="14" fill="#B45309">Peluche osito: 1 / mín 4</text>
+<rect x="300" y="550" width="940" height="200" rx="18" fill="#FFFFFF"/>
+<text x="325" y="585" font-family="Arial" font-weight="bold" font-size="18" fill="#2F3A5A">Últimos pedidos</text>
+<g font-family="Arial" font-size="14" fill="#4A5675"><text x="325" y="625">DS-2026-0001   María López   S/ 45.00   Pagado</text><text x="325" y="665">DS-2026-0002   Carlos Ruiz   S/ 159.00   Empacado</text><text x="325" y="705">DS-2026-0003   Ana Torres   S/ 79.00   Enviado</text></g>
+</svg>

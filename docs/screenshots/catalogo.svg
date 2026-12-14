@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect width="1280" height="800" fill="#FFF8F2"/>
+<rect x="0" y="0" width="1280" height="64" fill="#FFFFFF"/>
+<text x="48" y="40" font-family="Arial" font-weight="bold" font-size="22" fill="#2F3A5A">Dulces Sueños</text>
+<text x="64" y="120" font-family="Arial" font-weight="bold" font-size="36" fill="#2F3A5A">Catálogo</text>
+<rect x="64" y="150" width="1152" height="90" rx="18" fill="#FFFFFF" stroke="#F7D9E3"/>
+<text x="88" y="185" font-family="Arial" font-size="14" fill="#4A5675">Buscar</text><rect x="88" y="195" width="300" height="32" rx="10" fill="#FFF8F2" stroke="#E6D9F2"/>
+<text x="430" y="185" font-family="Arial" font-size="14" fill="#4A5675">Categoría</text><rect x="430" y="195" width="180" height="32" rx="10" fill="#FFF8F2" stroke="#E6D9F2"/>
+<text x="650" y="185" font-family="Arial" font-size="14" fill="#4A5675">Edad</text><rect x="650" y="195" width="180" height="32" rx="10" fill="#FFF8F2" stroke="#E6D9F2"/>
+<text x="870" y="185" font-family="Arial" font-size="14" fill="#4A5675">Precio</text><rect x="870" y="195" width="180" height="32" rx="10" fill="#FFF8F2" stroke="#E6D9F2"/>
+<rect x="1080" y="195" width="110" height="32" rx="16" fill="#E8AFC2"/><text x="1110" y="216" font-family="Arial" font-size="14" fill="#2F3A5A">Filtrar</text>
+<g>
+<rect x="64" y="280" width="260" height="460" rx="20" fill="#FFFFFF"/><rect x="80" y="296" width="228" height="260" rx="14" fill="#F7D9E3"/><text x="80" y="600" font-family="Arial" font-weight="bold" font-size="17" fill="#2F3A5A">Body algodón orgánico</text><text x="80" y="625" font-family="Arial" font-size="15" fill="#E8AFC2">S/ 35.00</text>
+<rect x="350" y="280" width="260" height="460" rx="20" fill="#FFFFFF"/><rect x="366" y="296" width="228" height="260" rx="14" fill="#E6D9F2"/><text x="366" y="600" font-family="Arial" font-weight="bold" font-size="17" fill="#2F3A5A">Enterizo plush capucha</text><text x="366" y="625" font-family="Arial" font-size="15" fill="#E8AFC2">S/ 59.90</text>
+<rect x="636" y="280" width="260" height="460" rx="20" fill="#FFFFFF"/><rect x="652" y="296" width="228" height="260" rx="14" fill="#D7ECF7"/><text x="652" y="600" font-family="Arial" font-weight="bold" font-size="17" fill="#2F3A5A">Kit higiene 6 piezas</text><text x="652" y="625" font-family="Arial" font-size="15" fill="#E8AFC2">S/ 45.00</text>
+<rect x="922" y="280" width="260" height="460" rx="20" fill="#FFFFFF"/><rect x="938" y="296" width="228" height="260" rx="14" fill="#F5EDE6"/><text x="938" y="600" font-family="Arial" font-weight="bold" font-size="17" fill="#2F3A5A">Set platos bambú</text><text x="938" y="625" font-family="Arial" font-size="15" fill="#E8AFC2">S/ 49.00</text>
+</g>
+</svg>
