@@ -184,18 +184,17 @@ npm run db:studio    # Abrir Drizzle Studio
 Usa `.env.example` como plantilla limpia para importar en Vercel. **Nunca subas `.env` a GitHub**: ya está ignorado en `.gitignore`.
 
 ```env
-NEXT_PUBLIC_APP_URL=https://dulces-suenos.vercel.app
 NEXT_PUBLIC_APP_NAME="Dulces Sueños"
 NEXT_PUBLIC_WHATSAPP_NUMBER=51903224014
 AUTH_SECRET=tu_secreto_largo_y_aleatorio
-AUTH_URL=https://dulces-suenos.vercel.app
+AUTH_URL=https://dulces-suenos-alpha.vercel.app
 AUTH_TRUST_HOST=true
 DATABASE_URL=postgresql://usuario:password@tu-host-pooler.neon.tech/neondb?sslmode=require
 BLOB_READ_WRITE_TOKEN=pega_aqui_el_token_de_vercel_blob
 PAYMENT_PROVIDER=simulated
 ```
 
-En local cambia `AUTH_URL` y `NEXT_PUBLIC_APP_URL` a `http://localhost:3000`. En Vercel crea primero un Blob Store para obtener `BLOB_READ_WRITE_TOKEN`; sin ese token, el upload de imágenes muestra un error controlado.
+En local cambia `AUTH_URL` a `http://localhost:3000`. En Vercel crea primero un Blob Store para obtener `BLOB_READ_WRITE_TOKEN`; sin ese token, el upload de imágenes muestra un error controlado.
 
 ---
 
@@ -250,7 +249,7 @@ dulces-suenos/
 2. Framework: **Next.js**. Root Directory: `./`.
 3. Agrega las variables de entorno en **Production, Preview y Development**.
 4. Usa la cadena **pooled** de Neon en `DATABASE_URL`.
-5. Cambia `AUTH_URL` y `NEXT_PUBLIC_APP_URL` al dominio real de Vercel.
+5. Cambia `AUTH_URL` al dominio real de Vercel.
 6. Haz redeploy.
 
 > En Vercel, crea además un Blob Store o pega `BLOB_READ_WRITE_TOKEN` para activar la subida real de imágenes.
