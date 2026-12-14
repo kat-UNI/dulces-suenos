@@ -6,6 +6,7 @@ import { registerSchema } from "@/lib/validators";
 import { eq } from "drizzle-orm";
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
+import { headers } from "next/headers";
 
 export async function registerAction(_: any, formData: FormData) {
   const raw = { name: formData.get("name"), email: formData.get("email"), password: formData.get("password") };
@@ -20,10 +21,15 @@ export async function registerAction(_: any, formData: FormData) {
 
 export async function loginAction(_: any, formData: FormData) {
   try {
+    const headersList = headers();
+    const host = headersList.get("x-forwarded-host") || headersList.get("host") || "localhost:3000";
+    const proto = (headersList.get("x-forwarded-proto") || "http").split(",")[0];
+    const rawCallback = String(formData.get("callbackUrl") || "/cuenta/perfil");
+    const callbackPath = rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/cuenta/perfil";
     await signIn("credentials", {
       email: formData.get("email"),
       password: formData.get("password"),
-      redirectTo: (formData.get("callbackUrl") as string) || "/cuenta/perfil",
+      redirectTo: `${proto}://${host}${callbackPath}`,
     });
   } catch (e) {
     if (e instanceof AuthError) return { error: "Correo o contraseña incorrectos." };

@@ -20,6 +20,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     verificationTokensTable: verificationTokens,
   }) as any,
   session: { strategy: "jwt" },
+  trustHost: true,
   pages: { signIn: "/cuenta/ingresar" },
   providers: [
     Credentials({
