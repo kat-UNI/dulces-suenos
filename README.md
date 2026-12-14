@@ -17,7 +17,7 @@ Ropa, accesorios y esenciales para bebé con experiencia de compra completa, pan
 
 <br/>
 
-**App Router · Auth.js · Vercel Blob · Resend · Recharts · Zod · Server Actions**
+**App Router · Auth.js · Vercel Blob · Recharts · Zod · Server Actions**
 
 </div>
 
@@ -102,8 +102,8 @@ Ropa, accesorios y esenciales para bebé con experiencia de compra completa, pan
 - Inventario por variante con stock mínimo y alertas automáticas.
 - Proveedores y órdenes de reabastecimiento.
 - El stock baja al vender y sube al recibir mercadería.
-- Pedidos con cambio de estado y correo al cliente vía Resend.
-- Campañas segmentadas por edad del bebé.
+- Pedidos con cambio de estado visibles en el panel y en el seguimiento del cliente.
+- Campañas segmentadas por edad del bebé en modo simulado, sin correo externo.
 - Tickets de soporte con resolución desde el panel.
 
 </td>
@@ -117,11 +117,10 @@ Ropa, accesorios y esenciales para bebé con experiencia de compra completa, pan
 ```mermaid
 flowchart LR
   U[Cliente / Admin] --> V[Vercel<br/>Next.js 14 App Router]
-  V --> A[Auth.js<br/>Credentials + Google]
+  V --> A[Auth.js<br/>Credentials]
   V --> D[Drizzle ORM]
   D --> N[(Neon PostgreSQL<br/>Serverless)]
   V --> B[Vercel Blob<br/>Imágenes]
-  V --> R[Resend<br/>Correos]
   V --> W[WhatsApp<br/>Soporte]
   V --> C[Recharts<br/>Dashboard]
 ```
@@ -131,9 +130,9 @@ flowchart LR
 | Frontend | Next.js 14, React 18, TypeScript, Tailwind, shadcn/ui style | UI responsive mobile-first |
 | Backend | Server Actions, Route Handlers, Zod | Lógica transaccional y validación |
 | Base de datos | Neon PostgreSQL + Drizzle ORM | Usuarios, productos, pedidos, inventario y campañas |
-| Auth | Auth.js v5 + bcrypt | Sesión JWT, roles `admin` / `customer`, Google opcional |
+| Auth | Auth.js v5 + bcrypt | Sesión JWT, roles `admin` / `customer` |
 | Archivos | Vercel Blob | Imágenes de productos |
-| Email | Resend | Confirmaciones, cambios de estado y campañas |
+| Comunicación | Panel + WhatsApp | Seguimiento de pedidos y soporte sin proveedor de correo |
 | Deploy | Vercel | Preview/production, variables de entorno y dominios |
 
 ---
@@ -182,36 +181,21 @@ npm run db:studio    # Abrir Drizzle Studio
 
 ## Variables de entorno
 
-Copia `.env.example` como `.env` y completa los valores. **Nunca subas `.env` a GitHub**: ya está ignorado en `.gitignore`.
+Usa `.env.example` como plantilla limpia para importar en Vercel. **Nunca subas `.env` a GitHub**: ya está ignorado en `.gitignore`.
 
 ```env
-# App
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_APP_NAME=Dulces Sueños
-NEXT_PUBLIC_WHATSAPP_NUMBER=51999999999
-
-# Auth.js
+NEXT_PUBLIC_APP_URL=https://dulces-suenos.vercel.app
+NEXT_PUBLIC_APP_NAME="Dulces Sueños"
+NEXT_PUBLIC_WHATSAPP_NUMBER=51903224014
 AUTH_SECRET=tu_secreto_largo_y_aleatorio
-AUTH_URL=http://localhost:3000
+AUTH_URL=https://dulces-suenos.vercel.app
 AUTH_TRUST_HOST=true
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
-
-# Neon PostgreSQL (cadena pooled)
-DATABASE_URL=postgresql://usuario:password@host/neondb?sslmode=require
-
-# Vercel Blob (imágenes)
-BLOB_READ_WRITE_TOKEN=
-
-# Resend (correos)
-RESEND_API_KEY=
-EMAIL_FROM=Dulces Sueños <onboarding@resend.dev>
-
-# Pago simulado / integrable
+DATABASE_URL=postgresql://usuario:password@tu-host-pooler.neon.tech/neondb?sslmode=require
+BLOB_READ_WRITE_TOKEN=pega_aqui_el_token_de_vercel_blob
 PAYMENT_PROVIDER=simulated
 ```
 
-Sin `BLOB_READ_WRITE_TOKEN`, `RESEND_API_KEY` o claves de Google, la app sigue funcionando en modo local/simulado y muestra mensajes claros cuando una función externa no está configurada.
+En local cambia `AUTH_URL` y `NEXT_PUBLIC_APP_URL` a `http://localhost:3000`. En Vercel crea primero un Blob Store para obtener `BLOB_READ_WRITE_TOKEN`; sin ese token, el upload de imágenes muestra un error controlado.
 
 ---
 
@@ -297,6 +281,6 @@ npm run build
 ### Dulces Sueños
 
 Proyecto académico de **Cloud Computing** — Ingeniería Informática  
-Next.js · Neon · Drizzle · Auth.js · Vercel Blob · Resend · Recharts
+Next.js · Neon · Drizzle · Auth.js · Vercel Blob · Recharts
 
 </div>

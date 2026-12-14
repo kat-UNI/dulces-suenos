@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { productSchema, variantSchema } from "@/lib/validators";
 import { slugify } from "@/lib/utils";
-import { Resend } from "resend";
+
 
 async function requireAdmin() {
   const session = await auth();
@@ -78,20 +78,6 @@ export async function updateOrderStatusAction(formData: FormData) {
   const id = String(formData.get("id"));
   const status = String(formData.get("status")) as any;
   await db.update(orders).set({ status, updatedAt: new Date() }).where(eq(orders.id, id));
-  // send email
-  try {
-    const [order] = await db.select().from(orders).where(eq(orders.id, id)).limit(1);
-    if (order && process.env.RESEND_API_KEY) {
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      const labels: any = { pending_payment:"Pendiente de pago", paid:"Pagado", packed:"Empacado", shipped:"Enviado", delivered:"Entregado", cancelled:"Cancelado" };
-      await resend.emails.send({
-        from: process.env.EMAIL_FROM || "Dulces Sueños <onboarding@resend.dev>",
-        to: order.customerEmail,
-        subject: `Tu pedido ${order.code} está: ${labels[status] || status}`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto"><h2 style="color:#2F3A5A">Dulces Sueños</h2><p>Hola ${order.customerName},</p><p>El estado de tu pedido <b>${order.code}</b> ahora es: <b>${labels[status] || status}</b>.</p><p>Gracias por comprar en Dulces Sueños.</p></div>`
-      });
-    }
-  } catch (e) { console.error("email error", e); }
   revalidatePath("/admin/pedidos"); revalidatePath("/admin");
 }
 
@@ -162,15 +148,7 @@ export async function sendCampaignAction(formData: FormData) {
     }).map((b) => b.userId));
     recipients = customers.filter((c) => eligible.has(c.id));
   }
-  if (process.env.RESEND_API_KEY) {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    for (const c of recipients) {
-      if (!c.email) continue;
-      try {
-        await resend.emails.send({ from: process.env.EMAIL_FROM || "Dulces Sueños <onboarding@resend.dev>", to: c.email, subject: camp.subject, html: `<div style="font-family:Arial,sans-serif;max-width:520px"><h2 style="color:#2F3A5A">Dulces Sueños</h2><p>Hola ${c.name || ""},</p><div>${camp.body}</div></div>` });
-      } catch (e) { console.error(e); }
-    }
-  }
+  console.info(`Campaña simulada para ${recipients.length} clientes (segmento: ${camp.segment})`);
   await db.update(campaigns).set({ status: "sent", sentAt: new Date() }).where(eq(campaigns.id, id));
   revalidatePath("/admin/campanas");
 }

@@ -4,7 +4,6 @@ import { useFormState, useFormStatus } from "react-dom";
 import { loginAction, registerAction } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
 
 function Submit({ label }: { label: string }) {
   const { pending } = useFormStatus();
@@ -22,8 +21,6 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
         {state?.error && <p className="text-sm text-red-600 bg-red-50 rounded-xl p-2">{state.error}</p>}
         <Submit label="Ingresar" />
       </form>
-      <div className="flex items-center gap-3 text-xs text-brand-navySoft"><span className="flex-1 h-px bg-brand-pink/30" />o continúa con<span className="flex-1 h-px bg-brand-pink/30" /></div>
-      <Button variant="outline" size="lg" className="w-full" onClick={() => signIn("google", { callbackUrl: callbackUrl || "/cuenta/perfil" })}>Google</Button>
     </div>
   );
 }

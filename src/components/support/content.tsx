@@ -17,7 +17,7 @@ const faqs = [
 export function SoporteContent() {
   const [state, action] = useFormState(submitTicketAction, { error: "" } as any);
   const [ok, setOk] = useState(false);
-  const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51987654321";
+  const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51903224014";
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-3 mb-10">

@@ -38,7 +38,7 @@ export function SiteFooter() {
           <h4 className="font-semibold mb-3">Contacto</h4>
           <ul className="space-y-2 text-sm text-brand-navySoft">
             <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 text-brand-pinkDark" />Huaral, Lima, Perú</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-brand-pinkDark" />+51 987 654 321</li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-brand-pinkDark" />+51 903 224 014</li>
             <li className="flex gap-2"><Mail className="h-4 w-4 mt-0.5 text-brand-pinkDark" />hola@dulcessuenos.pe</li>
           </ul>
           <p className="mt-3 text-xs text-brand-navySoft">Recojo en tienda disponible · Envíos a Lima y provincias</p>
