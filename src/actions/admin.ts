@@ -78,7 +78,7 @@ export async function updateOrderStatusAction(formData: FormData) {
   const id = String(formData.get("id"));
   const status = String(formData.get("status")) as any;
   await db.update(orders).set({ status, updatedAt: new Date() }).where(eq(orders.id, id));
-  revalidatePath("/admin/pedidos"); revalidatePath("/admin");
+  revalidatePath("/admin/pedidos"); revalidatePath(`/admin/pedidos/${id}`); revalidatePath("/admin");
 }
 
 export async function createSupplierAction(_: any, formData: FormData) {

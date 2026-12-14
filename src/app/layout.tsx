@@ -1,8 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { Providers } from "@/components/providers";
 
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
@@ -18,11 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es">
       <body className={`${nunito.variable} font-sans min-h-screen bg-brand-cream`}>
-        <Providers>
-          <SiteHeader />
-          <main className="min-h-[70vh]">{children}</main>
-          <SiteFooter />
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

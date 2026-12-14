@@ -2,7 +2,7 @@ import Link from "next/link";
 import { db } from "@/db";
 import { orders, orderItems, payments } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { formatPEN, ORDER_STATUS_LABELS } from "@/lib/utils";
+import { formatPEN, ORDER_STATUS_LABELS, shippingAddressLines } from "@/lib/utils";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Truck, Package, Home, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ export default async function OrderPage({ params }: { params: Promise<{ code: st
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 mb-6">
-        <div className="card-soft p-5"><h3 className="font-semibold mb-2">Entrega</h3><p className="text-sm text-brand-navySoft">{order.deliveryMethod === "pickup" ? "Recojo en tienda (Huaral)" : JSON.stringify(order.shippingAddress)}</p></div>
+        <div className="card-soft p-5"><h3 className="font-semibold mb-2">Entrega</h3><p className="text-sm text-brand-navySoft">{order.deliveryMethod === "pickup" ? "Recojo en tienda (Huaral)" : shippingAddressLines(order.shippingAddress).map((line) => <span key={line} className="block">{line}</span>)}</p></div>
         <div className="card-soft p-5"><h3 className="font-semibold mb-2">Contacto</h3><p className="text-sm text-brand-navySoft">{order.customerName}<br />{order.customerEmail}<br />{order.customerPhone}</p></div>
       </div>
       {order.isGift && <div className="card-soft p-5 mb-6 bg-brand-lilac/30"><h3 className="font-semibold flex items-center gap-2 mb-2"><Gift className="h-5 w-5" /> Detalle de regalo</h3><p className="text-sm italic text-brand-navySoft">&ldquo;{order.giftMessage}&rdquo;</p></div>}

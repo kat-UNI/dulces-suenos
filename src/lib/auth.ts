@@ -57,5 +57,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return session;
     },
+    async redirect({ url, baseUrl, user }: any) {
+      try {
+        const target = new URL(url, baseUrl);
+        if (target.origin !== new URL(baseUrl).origin) return baseUrl;
+        const role = (user as any)?.role;
+        const destination = `${target.pathname}${target.search}${target.hash}`;
+        if (role === "admin") {
+          return target.pathname.startsWith("/admin") ? `${baseUrl}${destination}` : `${baseUrl}/admin`;
+        }
+        if (role === "customer" && target.pathname.startsWith("/admin")) {
+          return `${baseUrl}/cuenta/perfil`;
+        }
+        return `${baseUrl}${destination}`;
+      } catch {
+        return baseUrl;
+      }
+    },
   },
 });

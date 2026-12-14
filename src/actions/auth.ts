@@ -19,13 +19,29 @@ export async function registerAction(_: any, formData: FormData) {
   return { ok: true };
 }
 
+function resolvePostLoginPath(role: string | null | undefined, rawCallback: string) {
+  let callbackPath = rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/cuenta/perfil";
+  try {
+    const parsed = new URL(rawCallback, "http://local");
+    callbackPath = `${parsed.pathname}${parsed.search}`;
+  } catch {
+    callbackPath = "/cuenta/perfil";
+  }
+  if (role === "admin") return callbackPath.startsWith("/admin") ? callbackPath : "/admin";
+  if (callbackPath.startsWith("/admin")) return "/cuenta/perfil";
+  return callbackPath || "/cuenta/perfil";
+}
+
 export async function loginAction(_: any, formData: FormData) {
   try {
     const headersList = headers();
     const host = headersList.get("x-forwarded-host") || headersList.get("host") || "localhost:3000";
     const proto = (headersList.get("x-forwarded-proto") || "http").split(",")[0];
-    const rawCallback = String(formData.get("callbackUrl") || "/cuenta/perfil");
-    const callbackPath = rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/cuenta/perfil";
+    const email = String(formData.get("email") || "").trim().toLowerCase();
+    const [existingUser] = email
+      ? await db.select({ role: users.role }).from(users).where(eq(users.email, email)).limit(1)
+      : [];
+    const callbackPath = resolvePostLoginPath(existingUser?.role, String(formData.get("callbackUrl") || "/cuenta/perfil"));
     await signIn("credentials", {
       email: formData.get("email"),
       password: formData.get("password"),
