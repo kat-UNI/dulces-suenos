@@ -10,7 +10,7 @@ export function SiteFooter() {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-pink"><Baby className="h-5 w-5" /></span>
             <span>Dulces <span className="text-brand-pinkDark">Sueños</span></span>
           </div>
-          <p className="text-sm text-brand-navySoft">Tienda especializada en ropa, accesorios y productos para bebé. Hecho con amor en Huacho, Perú.</p>
+          <p className="text-sm text-brand-navySoft">Tienda especializada en ropa, accesorios y productos para bebé. Hecho con amor en Huaral, Perú.</p>
           <div className="mt-4 flex gap-3 text-brand-navySoft">
             <a href="#" aria-label="Instagram" className="hover:text-brand-pinkDark"><Instagram className="h-5 w-5" /></a>
             <a href="#" aria-label="Facebook" className="hover:text-brand-pinkDark"><Facebook className="h-5 w-5" /></a>
@@ -37,7 +37,7 @@ export function SiteFooter() {
         <div>
           <h4 className="font-semibold mb-3">Contacto</h4>
           <ul className="space-y-2 text-sm text-brand-navySoft">
-            <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 text-brand-pinkDark" />Huacho, Lima, Perú</li>
+            <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 text-brand-pinkDark" />Huaral, Lima, Perú</li>
             <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-brand-pinkDark" />+51 987 654 321</li>
             <li className="flex gap-2"><Mail className="h-4 w-4 mt-0.5 text-brand-pinkDark" />hola@dulcessuenos.pe</li>
           </ul>

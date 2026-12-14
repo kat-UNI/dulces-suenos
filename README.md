@@ -2,7 +2,7 @@
 
 # Dulces Sueños
 
-### Tienda cloud para bebé en Huacho, Lima
+### Tienda cloud para bebé en Huaral, Lima
 
 Ropa, accesorios y esenciales para bebé con experiencia de compra completa, panel administrativo, inventario inteligente y arquitectura serverless lista para Vercel.
 

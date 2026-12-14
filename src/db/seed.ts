@@ -44,7 +44,7 @@ async function main() {
     { userId: customer.id, name: "Luciana", birthDate: "2025-06-15", sex: "F" },
   ]);
   await db.insert(schema.addresses).values([
-    { userId: customer.id, label: "Casa", recipient: "María López", phone: "912345678", line1: "Jr. Huallaga 245", district: "Huacho", city: "Huacho", reference: "Frente al parque", isDefault: true },
+    { userId: customer.id, label: "Casa", recipient: "María López", phone: "912345678", line1: "Jr. Huallaga 245", district: "Huaral", city: "Huaral", reference: "Frente al parque", isDefault: true },
   ]);
 
   const cats = await db.insert(schema.categories).values([
@@ -63,7 +63,7 @@ async function main() {
       {sku:"BD-ORG-03-BL",size:"0-3M",color:"Blanco",colorHex:"#FFFFFF",price:"35.00",stock:12,minStock:3},
       {sku:"BD-ORG-03-CE",size:"0-3M",color:"Celeste",colorHex:"#BEE3F8",price:"35.00",stock:8,minStock:3},
     ]},
-    { category:"ropa", name:"Enterizo plush con capucha", slug:"enterizo-plush-capucha", description:"Enterizo abrigador de plush suave con capucha de orejitas. Perfecto para noches frescas en Huacho.", brand:"DulceNube", material:"Plush hipoalergénico", ageRange:"3-6 meses", basePrice:"59.90", featured:true, images:["https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=900&q=80"], variants:[
+    { category:"ropa", name:"Enterizo plush con capucha", slug:"enterizo-plush-capucha", description:"Enterizo abrigador de plush suave con capucha de orejitas. Perfecto para noches frescas en Huaral.", brand:"DulceNube", material:"Plush hipoalergénico", ageRange:"3-6 meses", basePrice:"59.90", featured:true, images:["https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=900&q=80"], variants:[
       {sku:"EN-PL-36-ROS",size:"3-6M",color:"Rosa",colorHex:"#F7C6D5",price:"59.90",stock:10,minStock:2},
       {sku:"EN-PL-36-BE",size:"3-6M",color:"Beige",colorHex:"#F5E6D3",price:"59.90",stock:7,minStock:2},
       {sku:"EN-PL-612-ROS",size:"6-12M",color:"Rosa",colorHex:"#F7C6D5",price:"64.90",stock:5,minStock:2},
@@ -170,7 +170,7 @@ async function main() {
   if (body && body.variants[0]) {
     const [order] = await db.insert(schema.orders).values({
       code: "DS-2026-0001", userId: customer.id, customerName: "María López", customerEmail: "maria@example.com", customerPhone: "912345678",
-      status: "paid", deliveryMethod: "delivery", shippingAddress: {line1:"Jr. Huallaga 245", district:"Huacho", city:"Huacho", reference:"Frente al parque"},
+      status: "paid", deliveryMethod: "delivery", shippingAddress: {line1:"Jr. Huallaga 245", district:"Huaral", city:"Huaral", reference:"Frente al parque"},
       subtotal: "35.00", shippingCost: "10.00", total: "45.00", notes: "Entregar en la tarde"
     }).returning();
     await db.insert(schema.orderItems).values({ orderId: order.id, variantId: body.variants[0].id, productName: body.name, variantLabel: "RN / Blanco", quantity: 1, unitPrice: "35.00", lineTotal: "35.00" });

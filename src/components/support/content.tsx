@@ -8,7 +8,7 @@ import { MessageCircle, Mail, HelpCircle, Ruler, RotateCcw, Truck } from "lucide
 function Submit() { const {pending} = useFormStatus(); return <Button type="submit" size="lg" disabled={pending}>{pending?"Enviando...":"Enviar mensaje"}</Button>; }
 
 const faqs = [
-  { q:"¿Hacen envíos a todo el Perú?", a:"Sí. Enviamos a Huacho, Lima y provincias. Envío gratis desde S/ 150; fuera de Huacho el costo se calcula según el destino." },
+  { q:"¿Hacen envíos a todo el Perú?", a:"Sí. Enviamos a Huaral, Lima y provincias. Envío gratis desde S/ 150; fuera de Huaral el costo se calcula según el destino." },
   { q:"¿Puedo recoger en tienda?", a:"Sí, selecciona 'Recojo en tienda' en el checkout. Te avisamos por correo cuando tu pedido esté listo (24-48h)." },
   { q:"¿Qué métodos de pago aceptan?", a:"Yape, Plin, tarjeta (simulado integrable con Culqi/Mercado Pago) y pago al recoger en tienda." },
   { q:"¿Cómo hago una devolución?", a:"Escríbenos mediante el formulario con tu código de pedido. Aceptamos devoluciones dentro de los 7 días tras la entrega, en productos sin uso." },

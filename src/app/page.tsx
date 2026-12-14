@@ -15,7 +15,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-pink/40 via-brand-cream to-brand-sky/40">
         <div className="container-page grid items-center gap-8 py-14 md:py-20 lg:grid-cols-2">
           <div className="animate-fade-up">
-            <span className="inline-flex items-center rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-brand-navy shadow-sm">Tienda para bebé en Huacho, Perú</span>
+            <span className="inline-flex items-center rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-brand-navy shadow-sm">Tienda para bebé en Huaral, Perú</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
               Todo para los <span className="text-brand-pinkDark">dulces sueños</span> de tu bebé
             </h1>
@@ -45,7 +45,7 @@ export default async function HomePage() {
       <section className="container-page py-12">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Truck, title: "Envío confiable", text: "A Huacho y todo el Perú" },
+            { icon: Truck, title: "Envío confiable", text: "A Huaral y todo el Perú" },
             { icon: ShieldCheck, title: "Calidad suave", text: "Materiales seguros para bebé" },
             { icon: Gift, title: "Canastillas", text: "El regalo perfecto" },
             { icon: HeartHandshake, title: "Atención cercana", text: "Te asesoramos por WhatsApp" },

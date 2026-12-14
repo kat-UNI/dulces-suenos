@@ -8,10 +8,10 @@ import { Providers } from "@/components/providers";
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
 
 export const metadata: Metadata = {
-  title: { default: "Dulces Sueños | Tienda para bebé en Huacho", template: "%s | Dulces Sueños" },
-  description: "Ropa, accesorios y productos para bebé en Huacho, Lima. Calidad, ternura y todo lo que tu pequeño necesita.",
+  title: { default: "Dulces Sueños | Tienda para bebé en Huaral", template: "%s | Dulces Sueños" },
+  description: "Ropa, accesorios y productos para bebé en Huaral, Lima. Calidad, ternura y todo lo que tu pequeño necesita.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
-  openGraph: { title: "Dulces Sueños", description: "Tienda especializada en productos para bebé en Huacho, Perú", type: "website", locale: "es_PE" },
+  openGraph: { title: "Dulces Sueños", description: "Tienda especializada en productos para bebé en Huaral, Perú", type: "website", locale: "es_PE" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

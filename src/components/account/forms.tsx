@@ -26,7 +26,7 @@ export function AddressForm() {
         <input name="recipient" required placeholder="Destinatario" className="h-9 rounded-lg border border-input px-3 text-sm" />
         <input name="phone" required placeholder="Celular" className="h-9 rounded-lg border border-input px-3 text-sm" />
         <input name="line1" required placeholder="Dirección" className="h-9 rounded-lg border border-input px-3 text-sm" />
-        <input name="district" required defaultValue="Huacho" className="h-9 rounded-lg border border-input px-3 text-sm" />
+        <input name="district" required defaultValue="Huaral" className="h-9 rounded-lg border border-input px-3 text-sm" />
         <input name="reference" placeholder="Referencia" className="h-9 rounded-lg border border-input px-3 text-sm" />
       </div>
       <label className="flex items-center gap-2 text-xs"><input type="checkbox" name="isDefault" /> Establecer como principal</label>

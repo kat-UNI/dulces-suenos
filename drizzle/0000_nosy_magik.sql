@@ -30,7 +30,7 @@ CREATE TABLE "addresses" (
 	"phone" text NOT NULL,
 	"line1" text NOT NULL,
 	"district" text NOT NULL,
-	"city" text DEFAULT 'Huacho' NOT NULL,
+	"city" text DEFAULT 'Huaral' NOT NULL,
 	"reference" text,
 	"is_default" boolean DEFAULT false NOT NULL,
 	"created_at" timestamp DEFAULT now() NOT NULL

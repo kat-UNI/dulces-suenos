@@ -40,7 +40,7 @@ export const addressSchema = z.object({
   phone: z.string().min(9),
   line1: z.string().min(5),
   district: z.string().min(2),
-  city: z.string().default("Huacho"),
+  city: z.string().default("Huaral"),
   reference: z.string().optional(),
 });
 
@@ -53,7 +53,7 @@ export const checkoutSchema = z.object({
   shippingAddress: z.object({
     line1: z.string().min(5),
     district: z.string().min(2),
-    city: z.string().default("Huacho"),
+    city: z.string().default("Huaral"),
     reference: z.string().optional(),
   }).optional(),
   paymentMethod: z.enum(["yape", "plin", "card", "cash_store", "simulated"]),

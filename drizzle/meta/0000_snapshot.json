@@ -158,7 +158,7 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "default": "'Huacho'"
+          "default": "'Huaral'"
         },
         "reference": {
           "name": "reference",

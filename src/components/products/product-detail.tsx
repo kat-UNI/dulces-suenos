@@ -110,7 +110,7 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-brand-navySoft">
-          <div className="flex gap-3 rounded-2xl bg-brand-sky/30 p-3"><Truck className="h-5 w-5 text-brand-navy mt-0.5" /><div><p className="font-medium text-brand-navy">Envío a domicilio</p><p>Gratis desde S/ 150 en Huacho</p></div></div>
+          <div className="flex gap-3 rounded-2xl bg-brand-sky/30 p-3"><Truck className="h-5 w-5 text-brand-navy mt-0.5" /><div><p className="font-medium text-brand-navy">Envío a domicilio</p><p>Gratis desde S/ 150 en Huaral</p></div></div>
           <div className="flex gap-3 rounded-2xl bg-brand-lilac/30 p-3"><Store className="h-5 w-5 text-brand-navy mt-0.5" /><div><p className="font-medium text-brand-navy">Recojo en tienda</p><p>Gratis, listo en 24h</p></div></div>
         </div>
         <p className="mt-4 text-xs text-brand-navySoft">SKU: {selected?.sku}</p>

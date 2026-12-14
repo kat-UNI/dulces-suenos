@@ -16,7 +16,7 @@ export default function CheckoutPage() {
   const [error, setError] = useState("");
   const [delivery, setDelivery] = useState<"delivery"|"pickup">("delivery");
   const [method, setMethod] = useState<"yape"|"plin"|"card"|"cash_store"|"simulated">("simulated");
-  const [form, setForm] = useState({ customerName: session?.user?.name || "", customerEmail: session?.user?.email || "", customerPhone: "", line1: "", district: "Huacho", reference: "", notes: "", giftMessage: "" });
+  const [form, setForm] = useState({ customerName: session?.user?.name || "", customerEmail: session?.user?.email || "", customerPhone: "", line1: "", district: "Huaral", reference: "", notes: "", giftMessage: "" });
   const [isGift, setIsGift] = useState(false);
   const [giftWrap, setGiftWrap] = useState(false);
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function CheckoutPage() {
     try {
       const res = await placeOrderAction({
         ...form, deliveryMethod: delivery, paymentMethod: method, isGift, giftWrap,
-        shippingAddress: delivery === "delivery" ? { line1: form.line1, district: form.district, city: "Huacho", reference: form.reference } : undefined,
+        shippingAddress: delivery === "delivery" ? { line1: form.line1, district: form.district, city: "Huaral", reference: form.reference } : undefined,
         items: items.map(i => ({ variantId: i.variantId, quantity: i.quantity, unitPrice: i.price, productName: i.name, variantLabel: [i.size, i.color].filter(Boolean).join(" / ") })),
       });
       if (res?.error) { setError(res.error); return; }
@@ -85,7 +85,7 @@ export default function CheckoutPage() {
                 <div><label className="text-xs font-medium">Referencia (opcional)</label><input className="mt-1 h-10 w-full rounded-xl border border-input bg-white px-3 text-sm" value={form.reference} onChange={e=>setForm({...form,reference:e.target.value})} /></div>
               </div>
             ) : (
-              <p className="mt-4 rounded-2xl bg-brand-sky/30 p-4 text-sm text-brand-navySoft">Recogerás en nuestra tienda en Huacho. Te avisaremos por correo cuando esté listo.</p>
+              <p className="mt-4 rounded-2xl bg-brand-sky/30 p-4 text-sm text-brand-navySoft">Recogerás en nuestra tienda en Huaral. Te avisaremos por correo cuando esté listo.</p>
             )}
           </section>
 

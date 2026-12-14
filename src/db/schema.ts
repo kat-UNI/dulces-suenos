@@ -70,7 +70,7 @@ export const addresses = pgTable("addresses", {
   phone: text("phone").notNull(),
   line1: text("line1").notNull(),
   district: text("district").notNull(),
-  city: text("city").notNull().default("Huacho"),
+  city: text("city").notNull().default("Huaral"),
   reference: text("reference"),
   isDefault: boolean("is_default").notNull().default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
